@@ -1,0 +1,40 @@
+name = "The Lost & Found Detective"
+
+[auth]
+enabled = true
+providers = ["email"]
+
+[ai]
+required = true
+description = "AI-assisted item photo analysis and ownership-question generation. Connect a provider key in Setup to enable AI. Core report and candidate matching remain available without a key."
+
+[[secret]]
+name = "CAMPUS_ADMIN_EMAILS"
+required = false
+description = "Comma-separated verified email addresses of campus administrators who can manage authorised staff access."
+
+[[secret]]
+name = "CAMPUS_STAFF_EMAILS"
+required = false
+description = "Comma-separated verified email addresses of campus staff who can review claims and coordinate item handovers."
+
+[db.tables.items]
+read = "public"
+write = "own"
+
+[db.tables.notifications]
+read = "own"
+write = "public"
+
+[db.tables.profiles]
+read = "own"
+write = "own"
+
+[db.tables.ownership_claims]
+read = "public"
+write = "own"
+owner_column = "claimant_id"
+
+[db.tables.item_secrets]
+read = "public"
+write = "own"
